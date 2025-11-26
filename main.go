@@ -15,7 +15,6 @@ type CachedResponse struct {
 	Status  int
 }
 
-// in-memory cache (map + mutex for thread-safety)
 var cache = make(map[string]CachedResponse)
 var cacheMutex = &sync.RWMutex{}
 
@@ -25,7 +24,6 @@ func main() {
 	clearCache := flag.Bool("clear-cache", false, "Clear all cached data")
 	flag.Parse()
 
-	// Handle --clear-cache
 	if *clearCache {
 		cacheMutex.Lock()
 		cache = make(map[string]CachedResponse)
